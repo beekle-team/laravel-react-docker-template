@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
 
     defaults:
       run:
@@ -59,7 +59,7 @@ jobs:
       run: ./vendor/bin/rector process --dry-run
 
   frontend:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
 
     defaults:
       run:
@@ -117,7 +117,7 @@ jobs:
       run: npm run test:unit
 
   tests:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
 
     defaults:
       run:
@@ -189,7 +189,7 @@ jobs:
       run: php artisan test
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
 
     # ブラウザ導入やサーバ起動で詰まったときに走り続けないよう上限を切る
     timeout-minutes: 20
@@ -267,7 +267,7 @@ jobs:
         retention-days: 7
 
   docker-smoke:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 30
 
     name: Docker Bootstrap Smoke
